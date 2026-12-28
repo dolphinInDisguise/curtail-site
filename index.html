@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css?v=3c9133ee">
+<link rel="stylesheet" href="/style.css?v=63b406b0">
 <script>
 // Without this script, or with "reduce motion" on, everything is simply shown in place.
 document.documentElement.classList.add('js');
@@ -167,12 +167,12 @@ try {
 
   <section class="band" id="screens">
     <h2 data-in>See it in the app</h2>
-    <ul class="screens" tabindex="0" aria-label="Screenshots">
-      <li data-in><img src="/img/screen-crop.webp" width="600" height="1336" loading="lazy" alt="Exact Crop: a tall frame around a snowy mountain, with the rest of the photo darkened"><span>Exact Crop</span></li>
-      <li data-in><img src="/img/screen-fit.webp" width="600" height="1336" loading="lazy" alt="Fit Image: a whole photo of a kitten with its blurred colors filling the rest of the screen"><span>Fit Image</span></li>
-      <li data-in><img src="/img/screen-collage.webp" width="600" height="1336" loading="lazy" alt="Collage: four beach photos in tilted instant-photo frames"><span>Collage</span></li>
-      <li data-in><img src="/img/screen-minimal.webp" width="600" height="1336" loading="lazy" alt="Minimal Maker: the Velvet Dusk gradient, with the preset list open"><span>Minimal Maker</span></li>
-      <li data-in><img src="/img/screen-tile.webp" width="600" height="1336" loading="lazy" alt="Tile Maker: cut-out cactus plants repeated on an orange background"><span>Tile Maker</span></li>
+    <ul class="screens" id="shots" tabindex="0" aria-label="Screenshots">
+      <li data-in><img src="/img/screen-crop.webp?v=2" width="800" height="1781" loading="lazy" alt="Exact Crop: a tall frame around a snowy mountain, with the rest of the photo darkened"><button type="button" aria-pressed="true"><b>Exact Crop</b><span>Whatever is inside the frame becomes your wallpaper.</span></button></li>
+      <li data-in><img src="/img/screen-fit.webp?v=2" width="800" height="1781" loading="lazy" alt="Fit Image: a whole photo of a kitten with its blurred colors filling the rest of the screen"><button type="button" aria-pressed="false"><b>Fit Image</b><span>The photo's own colors can fill the space around it.</span></button></li>
+      <li data-in><img src="/img/screen-collage.webp?v=2" width="800" height="1781" loading="lazy" alt="Collage: four beach photos in tilted instant-photo frames"><button type="button" aria-pressed="false"><b>Collage</b><span>Add shadows, borders or retro photo frames.</span></button></li>
+      <li data-in><img src="/img/screen-minimal.webp?v=2" width="800" height="1781" loading="lazy" alt="Minimal Maker: the Velvet Dusk gradient, with the preset list open"><button type="button" aria-pressed="false"><b>Minimal Maker</b><span>Start from a preset, then make it yours.</span></button></li>
+      <li data-in><img src="/img/screen-tile.webp?v=2" width="800" height="1781" loading="lazy" alt="Tile Maker: cut-out cactus plants repeated on an orange background"><button type="button" aria-pressed="false"><b>Tile Maker</b><span>Mix several cutouts and shuffle the pattern.</span></button></li>
     </ul>
   </section>
 
@@ -332,6 +332,16 @@ try {
     place(.5);
     setTimeout(() => frame.classList.remove('sweep'), 1500);
   }, 350);
+
+  // App screenshots: on wide screens the tool names pick which one is shown; on phones you swipe through them.
+  const shots = [...$('shots').querySelectorAll('button')], wideShots = matchMedia('(min-width: 861px)');
+  for (const shot of shots) shot.addEventListener('click', () => {
+    for (const b of shots) b.setAttribute('aria-pressed', b === shot);
+    if (!wideShots.matches) shot.parentElement.scrollIntoView({ behavior: motion ? 'smooth' : 'auto', block: 'nearest', inline: 'start' });
+  });
+  const tabStop = () => { $('shots').tabIndex = wideShots.matches ? -1 : 0; }; // only the phone row scrolls
+  wideShots.addEventListener('change', tabStop);
+  tabStop();
 
   // Theme picker
   const picks = [...$('swatches').querySelectorAll('button')], custom = picks.find(b => b.dataset.set === 'custom');
