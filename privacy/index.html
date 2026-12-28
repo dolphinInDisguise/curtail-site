@@ -4,17 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curtail privacy policy</title>
-<style>
-  :root { color-scheme: light dark; --accent: #b3152e; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #ff7a8a; } }
-  body { font: 17px/1.6 system-ui, sans-serif; max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
-  h1 { font-size: 1.8rem; line-height: 1.2; }
-  h2 { font-size: 1.15rem; margin-top: 2rem; }
-  a { color: var(--accent); overflow-wrap: anywhere; }
-  .date { opacity: .7; }
-</style>
+<meta name="description" content="How Curtail: Wallpaper Maker handles your pictures and data.">
+<meta name="theme-color" content="#141212">
+<link rel="canonical" href="https://curtailstudio.app/privacy/">
+<link rel="icon" href="/icon.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/roboto.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script>
+// Show the theme picked last time, saved in this browser only (see the theme picker on the home page).
+const restore = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem('theme')), root = document.documentElement;
+    root.dataset.theme = saved?.name || 'ruby';
+    for (const name in saved?.colors) root.style.setProperty(name, saved.colors[name]);
+  } catch {} // storage is blocked: stay with Ruby
+};
+restore();
+addEventListener('pageshow', e => { if (e.persisted) restore(); }); // coming back with the Back button
+</script>
 </head>
 <body>
+<header class="top">
+  <a class="logo" href="/"><img src="/img/logo-letters.webp" alt="Curtail" width="366" height="126"></a>
+  <nav class="group" aria-label="Main"><a href="/#make">Features</a><a href="/#tools"><b><span>Photo </span>tools</b></a><a href="/privacy/" aria-current="page">Privacy</a></nav>
+</header>
+<main class="text">
 <h1>Curtail privacy policy</h1>
 <p class="date">Effective 27 December 2026</p>
 <p>Curtail: Wallpaper Maker is an app made by dolphinInDisguise ("we").</p>
@@ -41,10 +56,19 @@
 <h2>Android's own backup</h2>
 <p>If Android backup is on, your theme and export-format settings may be saved to your Google account. Moving to a new phone with Android's transfer tool also copies your creations and settings.</p>
 
+<h2>This website</h2>
+<p>If you pick a theme color on our home page, your browser remembers it on your device. It is not sent to us.</p>
+
 <h2>Children</h2>
 <p>Curtail is not directed at children, and we do not knowingly collect personal information from them.</p>
 
 <h2>Changes and contact</h2>
 <p>We will post changes to this policy on this page. Questions: <a href="mailto:support@curtailstudio.app">support@curtailstudio.app</a></p>
+</main>
+<footer>
+  <span>Curtail: Wallpaper Maker</span>
+  <a href="/">Home</a>
+  <a href="mailto:support@curtailstudio.app">Support</a>
+</footer>
 </body>
 </html>
